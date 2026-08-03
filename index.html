@@ -3,35 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personality Test App</title>
+    <title>AIVI — Find out who you are</title>
+    <meta name="description" content="AIVI is a swipe-based personality reading. Respond to nine archetype cards and discover your result.">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">   
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-header">
         <h1>AIVI</h1>
         <p class="slogan">Find out who you are, what you are capable of.</p>
-        <!-- Hamburger Menu Icon -->        
-    </div>    
+    </div>
     <div class="hamburger-menu">
-        <div class="menu-icon">≡</div>
-        <div class="menu-content">
-            <a href="#login">Login/Sign Up</a>
+        <button type="button" class="menu-icon" aria-label="Open menu" aria-expanded="false">≡</button>
+        <div class="menu-content" id="menuContent" hidden>
             <a href="about.html">About the App</a>
             <a href="contact.html">Contact</a>
         </div>
     </div>
-    <div id="questionCard" class="question-card">
-        <!-- Image will be loaded here -->
-    </div>
-    <div class="button-container">
-        <img src="/img/button-x.png" id="button-x" alt="Left Swipe"> 
-        <img src="/img/button-qmark.png" id="button-qmark" alt="Down Swipe">        
-        <img src="/img/button-star.png" id="button-star" alt="Up Swipe">        
-        <img src="/img/button-o.png" id="button-o" alt="Right Swipe">        
-    </div>
+
+    <main>
+        <section id="quizView" class="quiz-view" aria-live="polite">
+            <p id="progressLabel" class="progress-label">Card 1 of 9</p>
+            <div class="progress-track" aria-hidden="true">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="questionCard" class="question-card" role="img" aria-label="Personality card"></div>
+            <p class="swipe-hint">Swipe or tap: No · Unsure · Absolutely · Yes</p>
+            <div class="button-container">
+                <button type="button" class="answer-btn" id="button-x" aria-label="No">
+                    <img src="img/button-x.png" alt="">
+                </button>
+                <button type="button" class="answer-btn" id="button-qmark" aria-label="I don't know">
+                    <img src="img/button-qmark.png" alt="">
+                </button>
+                <button type="button" class="answer-btn" id="button-star" aria-label="Absolutely">
+                    <img src="img/button-star.png" alt="">
+                </button>
+                <button type="button" class="answer-btn" id="button-o" aria-label="Yes">
+                    <img src="img/button-o.png" alt="">
+                </button>
+            </div>
+        </section>
+
+        <section id="resultView" class="result-view" hidden>
+            <p class="result-kicker">Your AIVI reading</p>
+            <h2 id="resultTitle" class="result-title"></h2>
+            <p id="resultTagline" class="result-tagline"></p>
+            <div id="resultCardPreview" class="result-card-preview" role="img" aria-hidden="true"></div>
+            <p id="resultDescription" class="result-description"></p>
+            <div class="trait-list" id="traitList" aria-label="How you responded"></div>
+            <div class="result-actions">
+                <button type="button" id="retakeButton" class="primary-btn">Take again</button>
+                <a class="secondary-link" href="about.html">About AIVI</a>
+            </div>
+        </section>
+    </main>
+
     <footer class="app-footer">
-        <p>&copy; 2023 AIVI. All rights reserved.</p>
+        <p>&copy; 2026 AIVI. All rights reserved.</p>
     </footer>
     <script src="script.js"></script>
 </body>
