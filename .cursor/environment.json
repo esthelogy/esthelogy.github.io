@@ -1,0 +1,13 @@
+{
+  "name": "AIVI (esthelogy.github.io)",
+  "terminals": [
+    {
+      "name": "static-server",
+      "command": "python3 -m http.server 8000",
+      "description": "Serves the static site at http://localhost:8000 (open index.html)."
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 8000 }
+  ]
+}
